@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+  <head><title>Invoice #{{ invoice.id }}</title></head>
+  <body>
+    <h1>Invoice #{{ invoice.id }} for {{ invoice.customer_name }}</h1>
+    <table>
+      <tr><th>Item</th><th>Qty</th><th>Unit</th></tr>
+      {% for l in lines %}
+      <tr><td>{{ l.description }}</td><td>{{ l.qty }}</td><td>{{ "%.2f"|format(l.unit_cents / 100) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p>Total: {{ "%.2f"|format(invoice.total_cents / 100) }}</p>
+    <section class="note">{{ note }}</section>
+  </body>
+</html>

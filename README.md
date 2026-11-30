@@ -1,8 +1,8 @@
 # Sinkhound
 
-**An open-source Claude Code agent that reviews your codebase for security issues and backs each finding with a file and line trace and a suggested fix.**
+**A tested security-audit prompt for Claude Code, packaged as an agent. It reviews your codebase for security issues and backs each finding with a file and line trace and a suggested fix.**
 
-![version](https://img.shields.io/badge/version-1.1.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![OWASP Juice Shop](https://img.shields.io/badge/OWASP%20Juice%20Shop-15%2F16%20found-brightgreen)
+![version](https://img.shields.io/badge/version-1.1.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tested vs plain Claude](https://img.shields.io/badge/tested-vs%20plain%20Claude-blue)
 
 Sinkhound traces every external input to every place it can do damage (the "sink"), audits every permission check, state transition, secret, dependency, and config file, then tries to disprove each finding before reporting it. What survives comes back with a file and line trace and a suggested fix you can verify.
 
@@ -22,7 +22,17 @@ In security analysis, data flows from a **source** (untrusted input) to a **sink
 | Dependencies and supply chain | Known CVEs with reachability, unpinned versions, install scripts, GitHub Actions script injection and `pull_request_target` risks |
 | Configuration and infrastructure | CORS, CSP, cookies, debug modes, uploads, Docker, Kubernetes, Terraform and cloud IAM |
 
-## Proof: blind tests
+## Do you need it? Sinkhound vs plain Claude
+
+Honest answer: on Claude's top model, plain Claude found planted vulnerabilities about as well as Sinkhound. The prompt earned its place in three ways:
+
+- **Cheaper models:** on Sonnet, Sinkhound found more issues and raised fewer false alarms in both tests.
+- **Subtle bugs:** on a new app written for the test, Sinkhound caught a real role-escalation bug (an uppercase `ROLE` field bypassing a case-sensitive denylist) that plain Claude missed on both models.
+- **Shows its work:** it lists what it ruled out and why, with the exact guard line, so a reviewer can check it.
+
+It is 2 to 3 times slower. Full numbers, method and caveats: [examples/head-to-head/RESULTS.md](examples/head-to-head/RESULTS.md)
+
+## Blind tests
 
 **OWASP Juice Shop (third-party codebase).** Sinkhound audited the backend of [OWASP Juice Shop](https://github.com/juice-shop/juice-shop), a widely used intentionally vulnerable app, with the project's solutions and vulnerability markers removed first.
 
@@ -134,6 +144,8 @@ Only run Sinkhound on code you own or are authorized to assess. Treat its report
 ├── .github/ISSUE_TEMPLATE/      # Missed-finding and false-positive reports
 ├── examples/vulnerable-app/     # Seeded demo app, report, and answer key
 ├── examples/juice-shop/         # OWASP Juice Shop blind-test results
+├── examples/ledgerly/           # New test app, answer key written first
+├── examples/head-to-head/       # Sinkhound vs plain Claude results
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE

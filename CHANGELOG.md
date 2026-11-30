@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (2026-11-30)
+
+- Head-to-head tests against plain Claude on Opus and Sonnet, on Juice Shop and on a new app (`examples/ledgerly/`). Results and caveats in `examples/head-to-head/RESULTS.md`.
+- README reframed: Sinkhound is a tested prompt; on the top model plain Claude is a strong baseline.
+
 ## v1.1.0 (2026-11-30)
 
 - Tested on a third-party codebase: OWASP Juice Shop backend, blind. Found 15 of 16 documented backend vulnerabilities plus 29 more. Results in `examples/juice-shop/RESULTS.md`.
