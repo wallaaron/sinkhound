@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0 (2026-11-30)
+
+- Tested on a third-party codebase: OWASP Juice Shop backend, blind. Found 15 of 16 documented backend vulnerabilities plus 29 more. Results in `examples/juice-shop/RESULTS.md`.
+- Reports are now written for defenders: each attack is explained in prose with no working exploit payloads, and verification tests use benign probe inputs.
+- New `/sinkhound summary` mode, and automatic summary format above 25 findings, so large audits complete reliably.
+- Demo app report regenerated with the new format (still 17 of 17, 4 of 4 decoys).
+
 ## v1.0.0 (2026-11-30)
 
 First public release.
