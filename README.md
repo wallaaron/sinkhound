@@ -1,10 +1,10 @@
 # Sinkhound
 
-**A Claude Code subagent that runs a full, codebase-wide security audit and reports only vulnerabilities it can prove.**
+**An open-source Claude Code agent that reviews your codebase for security issues and backs each finding with a file and line trace and a suggested fix.**
 
 ![version](https://img.shields.io/badge/version-1.1.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![OWASP Juice Shop](https://img.shields.io/badge/OWASP%20Juice%20Shop-15%2F16%20found-brightgreen)
 
-Sinkhound traces every external input to every place it can do damage (the "sink"), audits every permission check, state transition, secret, dependency, and config file, then tries to disprove each finding before reporting it. What survives comes back with an exact file and line trace and a concrete fix.
+Sinkhound traces every external input to every place it can do damage (the "sink"), audits every permission check, state transition, secret, dependency, and config file, then tries to disprove each finding before reporting it. What survives comes back with a file and line trace and a suggested fix you can verify.
 
 ## Why "Sinkhound"
 
