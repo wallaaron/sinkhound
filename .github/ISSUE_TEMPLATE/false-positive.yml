@@ -1,0 +1,23 @@
+name: False positive
+description: Sinkhound reported something that is not exploitable
+labels: ["false-positive"]
+body:
+  - type: textarea
+    id: finding
+    attributes:
+      label: Reported finding
+      description: Paste the finding block from the report.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: guard
+    attributes:
+      label: The guard it missed
+      description: File, line, and code of the control that prevents exploitation.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Claude Code version and model

@@ -2,6 +2,8 @@
 
 **A Claude Code subagent that runs a full, codebase-wide security audit and reports only vulnerabilities it can prove.**
 
+![version](https://img.shields.io/badge/version-1.0.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![blind test](https://img.shields.io/badge/blind%20test-17%2F17%20found%2C%200%20false%20positives-brightgreen)
+
 Sinkhound traces every external input to every place it can do damage (the "sink"), audits every permission check, state transition, secret, dependency, and config file, then tries to disprove each finding before reporting it. What survives comes back with an exact file and line trace and a concrete fix.
 
 ## Why "Sinkhound"
@@ -20,6 +22,16 @@ In security analysis, data flows from a **source** (untrusted input) to a **sink
 | Dependencies and supply chain | Known CVEs with reachability, unpinned versions, install scripts, GitHub Actions script injection and `pull_request_target` risks |
 | Configuration and infrastructure | CORS, CSP, cookies, debug modes, uploads, Docker, Kubernetes, Terraform and cloud IAM |
 
+## Proof: blind test
+
+`examples/vulnerable-app/` is a small Flask app with 17 planted vulnerabilities and 4 decoys that look dangerous but are actually guarded. Sinkhound audited it without seeing the answer key.
+
+- **17 of 17** planted issues found, including second-order SQL injection, SQL injection through JSON key names, a debug-flag auth bypass, and GitHub Actions secret theft
+- **4 of 4** decoys correctly dismissed, each with the guard that neutralizes it
+- **8 attack chains** identified, including two separate paths to unauthenticated RCE
+
+Read the [full report](examples/vulnerable-app/SINKHOUND_REPORT.md) and the [scorecard](examples/vulnerable-app/EXPECTED.md).
+
 ## How it works
 
 1. **Map** the system: frameworks, entry points, trust boundaries, data stores, deployment surface.
@@ -31,37 +43,41 @@ In security analysis, data flows from a **source** (untrusted input) to a **sink
 
 ## Install
 
-Copy the agent file into your project or your user-level Claude Code config.
+Clone this repo, then copy the agent and slash command into your project (shared with your team through git) or into your user-level Claude Code config (available in every project).
 
-**Project-level (shared with your team via git):**
 ```bash
-mkdir -p .claude/agents
-cp .claude/agents/sinkhound.md /path/to/your-project/.claude/agents/
+git clone https://github.com/wallaaron/sinkhound.git
+
+# Project-level
+mkdir -p your-project/.claude/agents your-project/.claude/commands
+cp sinkhound/.claude/agents/sinkhound.md your-project/.claude/agents/
+cp sinkhound/.claude/commands/sinkhound.md your-project/.claude/commands/
+
+# Or user-level
+mkdir -p ~/.claude/agents ~/.claude/commands
+cp sinkhound/.claude/agents/sinkhound.md ~/.claude/agents/
+cp sinkhound/.claude/commands/sinkhound.md ~/.claude/commands/
 ```
 
-**User-level (available in every project):**
-```bash
-mkdir -p ~/.claude/agents
-cp .claude/agents/sinkhound.md ~/.claude/agents/
-```
-
-Restart Claude Code or run `/agents` to confirm Sinkhound is listed.
+Restart Claude Code, then run `/agents` to confirm Sinkhound is listed.
 
 ## Usage
 
 From Claude Code in the root of the repo you want audited:
 
-```
-Use the sinkhound agent to run a full security audit of this codebase.
-```
+| Command | What it does |
+|---|---|
+| `/sinkhound` | Full audit of the whole repository |
+| `/sinkhound diff` | Audits only what changed on your branch, tracing into the code it touches |
+| `/sinkhound crypto` | Crypto Exposure Inventory and cryptography findings only |
+| `/sinkhound src/payments` | Audits one path or component |
 
-Scoped runs:
+The full report is saved to `SINKHOUND_REPORT.md`.
+
+You can also ask in plain language:
 
 ```
-Use sinkhound to build only the Crypto Exposure Inventory for this repo.
-Use sinkhound to audit only the payments service and its background jobs.
 Use sinkhound to audit authorization across every API route.
-Use sinkhound to review the changes on this branch against main.
 ```
 
 ### Using it outside Claude Code
@@ -106,10 +122,15 @@ Only run Sinkhound on code you own or are authorized to assess. Treat its report
 ```
 .
 ├── .claude/
-│   └── agents/
-│       └── sinkhound.md   # Agent definition and system prompt
+│   ├── agents/sinkhound.md      # Agent definition and system prompt
+│   └── commands/sinkhound.md    # /sinkhound slash command
+├── .github/ISSUE_TEMPLATE/      # Missed-finding and false-positive reports
+├── examples/vulnerable-app/     # Blind-test target, report, and answer key
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── LICENSE
-└── README.md
+├── README.md
+└── SECURITY.md
 ```
 
 ## License

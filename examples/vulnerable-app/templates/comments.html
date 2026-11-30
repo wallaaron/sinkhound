@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+  <head><title>Moderation queue</title></head>
+  <body>
+    <h1>Comments</h1>
+    <ul>
+      {% for c in comments %}
+      <li><strong>{{ c.display_name }}</strong>: {{ c.body | safe }}</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
