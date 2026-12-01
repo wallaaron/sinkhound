@@ -22,6 +22,8 @@ In security analysis, data flows from a **source** (untrusted input) to a **sink
 | Dependencies and supply chain | Known CVEs with reachability, unpinned versions, install scripts, GitHub Actions script injection and `pull_request_target` risks |
 | Configuration and infrastructure | CORS, CSP, cookies, debug modes, uploads, Docker, Kubernetes, Terraform and cloud IAM |
 
+**Just want the prompt?** See [PROMPT.md](PROMPT.md): a short version you can paste into any AI coding tool.
+
 ## Do you need it? Sinkhound vs plain Claude
 
 Honest answer: on Claude's top model, plain Claude found planted vulnerabilities about as well as Sinkhound. The prompt earned its place in three ways:
